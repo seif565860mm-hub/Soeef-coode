@@ -42,9 +42,9 @@ def http(url, method="GET", body=None, headers=None, timeout=20):
 
 
 def new_code():
-    a = "".join(secrets.choice(ALPHABET) for _ in range(4))
-    b = "".join(secrets.choice(ALPHABET) for _ in range(4))
-    return "XR9-%s-%s" % (a, b)
+    # 12 حرف (3 مجاميع) علمود ما ينفع تخمينها من البصمة المخزنة
+    parts = ["".join(secrets.choice(ALPHABET) for _ in range(4)) for _ in range(3)]
+    return "XR9-" + "-".join(parts)
 
 
 def sha(code):
